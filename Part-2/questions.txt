@@ -1,0 +1,13 @@
+Some questions I will ask to the product tem?
+
+1. Can the inventory go negative?
+2. Can warehouses tranfer stocks between each other?
+3. Do warehouses have capacity limits?
+4. Should there be a batch id where different items may form a batch together. Eg: Pencil, Eraser, School Bag -> School batch
+5. What triggers inventory changes? (sales, returns, manual updates)
+6. Do we need who made the change (user_id)?
+7. Can multiple supplier provide the same product
+8. Do we need a trigger for minimum inventory limits?
+9. Do supplier prices change over time? (price history needed?)
+10. Is price global or warehouse-specific?
+11. Do we support discounts or dynamic pricing?

@@ -1,0 +1,43 @@
+Here are the things I assumed while making the schema
+
+1. Inventory as separate table
+Enables multi-warehouse support
+Avoids duplication
+Industry standard
+
+2. NUMERIC(10,2) for price
+Prevents floating-point errors
+Required for financial accuracy
+
+3. Unique constraint
+UNIQUE (product_id, warehouse_id)
+Prevents duplicate inventory rows
+Ensures consistency
+
+4. Inventory History table
+Audit logs (critical in real systems)
+Helps debugging
+
+5. Bundle table (self-referencing)
+Flexible product composition
+Supports scalable product structures
+
+6. Indexing (important!)
+CREATE INDEX idx_inventory_product ON inventory(product_id);
+CREATE INDEX idx_inventory_warehouse ON inventory(warehouse_id);
+CREATE INDEX idx_inventory_history_product ON inventory_history(product_id);
+
+Improves:
+Stock lookup speed
+Reporting queries
+
+7. Foreign Keys
+Enforce data integrity
+Prevent orphan records
+
+This design supports:
+1. Multi-company system
+2. Multi-warehouse inventory
+3. Inventory tracking (audit trail)
+4. Supplier relationships
+5. Product bundles
